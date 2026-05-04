@@ -1,0 +1,23 @@
+{
+  "name": "youtube-video-downloader",
+  "version": "1.0.0",
+  "description": "A premium YouTube video/audio downloader with support for videos, Shorts, and playlists",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "keywords": [
+    "youtube",
+    "downloader",
+    "video",
+    "audio"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "content-disposition": "^1.1.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "youtube-dl-exec": "^3.1.5"
+  }
+}

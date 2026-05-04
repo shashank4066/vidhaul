@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Download YouTube videos, Shorts, and playlists in any quality. Free YouTube to MP3/MP4 converter.">
+  <title>VidHaul — YouTube Video & Audio Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-inner">
+      <div class="logo" id="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="currentColor"/>
+          </svg>
+        </div>
+        <span class="logo-text">Vid<span class="logo-highlight">Haul</span></span>
+      </div>
+      <nav class="header-nav">
+        <span class="nav-badge">Free</span>
+        <span class="nav-badge">No Ads</span>
+        <span class="nav-badge">Unlimited</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="main">
+    <section class="hero" id="hero-section">
+      <h1 class="hero-title">
+        Download <span class="gradient-text">YouTube</span> Videos
+        <br>in Any Quality
+      </h1>
+      <p class="hero-subtitle">
+        Paste any YouTube link — videos, Shorts, or entire playlists. 
+        Choose your quality and download instantly.
+      </p>
+
+      <!-- URL Input -->
+      <div class="input-container" id="input-container">
+        <div class="input-wrapper">
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/>
+            </svg>
+          </div>
+          <input 
+            type="text" 
+            id="url-input" 
+            placeholder="Paste YouTube video, Shorts, or playlist URL here..." 
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button class="paste-btn" id="paste-btn" title="Paste from clipboard">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 2h-4.18C14.4.84 13.3 0 12 0c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h2v3h10V4h2v16z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+        <button class="fetch-btn" id="fetch-btn">
+          <span class="fetch-btn-text">Get Download Options</span>
+          <span class="fetch-btn-loader" id="fetch-loader">
+            <svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- URL Type Indicator -->
+      <div class="url-type-indicator" id="url-type">
+        <span class="url-type-icon"></span>
+        <span class="url-type-text"></span>
+      </div>
+    </section>
+
+    <!-- Error Message -->
+    <div class="error-container" id="error-container">
+      <div class="error-box">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="currentColor"/></svg>
+        <span id="error-text"></span>
+      </div>
+    </div>
+
+    <!-- Video Info Card -->
+    <section class="video-info-section" id="video-info-section">
+      <div class="video-card" id="video-card">
+        <div class="video-thumbnail-wrapper">
+          <img id="video-thumbnail" src="" alt="Video thumbnail" class="video-thumbnail">
+          <div class="video-duration" id="video-duration"></div>
+          <div class="video-badge" id="video-badge"></div>
+        </div>
+        <div class="video-details">
+          <h2 class="video-title" id="video-title"></h2>
+          <p class="video-channel" id="video-channel"></p>
+          <div class="video-meta">
+            <span id="video-views"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Options -->
+    <section class="download-section" id="download-section">
+      <!-- Video Formats -->
+      <div class="format-group" id="video-formats-group">
+        <div class="format-header">
+          <div class="format-header-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" fill="currentColor"/></svg>
+          </div>
+          <h3>Video Downloads</h3>
+        </div>
+        <div class="format-grid" id="video-formats"></div>
+      </div>
+
+      <!-- Audio Formats -->
+      <div class="format-group" id="audio-formats-group">
+        <div class="format-header">
+          <div class="format-header-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="currentColor"/></svg>
+          </div>
+          <h3>Audio Downloads</h3>
+        </div>
+        <div class="format-grid" id="audio-formats"></div>
+      </div>
+    </section>
+
+    <!-- Playlist Section -->
+    <section class="playlist-section" id="playlist-section">
+      <div class="playlist-header">
+        <h3 id="playlist-title">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 10h12v2H4v-2zm0-4h12v2H4V6zm0 8h8v2H4v-2zm10 0v6l5-3-5-3z" fill="currentColor"/></svg>
+          Playlist Videos
+        </h3>
+        <div class="playlist-controls">
+          <span class="playlist-count" id="playlist-count"></span>
+          <button class="select-all-btn" id="select-all-btn">Select All</button>
+        </div>
+      </div>
+      <div class="playlist-quality-selector" id="playlist-quality-selector">
+        <label>Download Quality:</label>
+        <select id="playlist-quality">
+          <option value="best">Best Quality</option>
+          <option value="1080">1080p</option>
+          <option value="720" selected>720p</option>
+          <option value="480">480p</option>
+          <option value="360">360p</option>
+          <option value="audio">Audio Only (MP3)</option>
+        </select>
+        <button class="download-selected-btn" id="download-selected-btn">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" fill="currentColor"/></svg>
+          Download Selected
+        </button>
+      </div>
+      <div class="playlist-list" id="playlist-list"></div>
+    </section>
+
+    <!-- Download Progress -->
+    <section class="progress-section" id="progress-section">
+      <div class="progress-card">
+        <div class="progress-info">
+          <span class="progress-title" id="progress-title">Downloading...</span>
+          <span class="progress-status" id="progress-status"></span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <p class="disclaimer">
+        ⚠️ For personal and educational use only. Respect copyright laws and YouTube's Terms of Service.
+      </p>
+      <p class="footer-brand">VidHaul &copy; 2026 — Built with ❤️</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
